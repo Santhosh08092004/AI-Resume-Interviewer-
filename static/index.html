@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumeIQ AI - Resume Assessment Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- App Container -->
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8b5cf6"/>
+                <stop offset="1" stop-color="#3b82f6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="brand-name">ResumeIQ <span class="accent-text">AI</span></span>
+      </div>
+
+      <nav class="sidebar-menu">
+        <button class="menu-item active" data-tab="upload">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload Resume
+        </button>
+        <button class="menu-item" data-tab="candidates">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Candidates
+        </button>
+        <button class="menu-item" data-tab="interview">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Interview Studio
+        </button>
+        <button class="menu-item" data-tab="ranking">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Semantic Ranker
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status">
+          <span class="status-indicator online"></span>
+          <span>API Connected</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="content-header">
+        <h1 id="page-title">Upload Resume</h1>
+        <div class="user-meta">
+          <span class="env-badge">Dev Mode</span>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="view-container">
+
+        <!-- UPLOAD VIEW -->
+        <section id="view-upload" class="tab-view active">
+          <div class="upload-grid">
+            <div class="card glass dropzone-card">
+              <div class="card-header">
+                <h2>Upload Candidate PDF</h2>
+              </div>
+              <div class="card-body">
+                <div id="drop-zone" class="drop-zone">
+                  <div class="drop-zone-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+                  </div>
+                  <p class="drop-zone-text">Drag and drop resume PDF here, or <span class="highlight">browse files</span></p>
+                  <span class="drop-zone-hint">Supports PDF up to 10MB</span>
+                  <input type="file" id="file-input" accept=".pdf" style="display: none;">
+                </div>
+                
+                <div id="upload-progress-container" class="upload-progress-container hidden">
+                  <div class="progress-info">
+                    <span id="upload-filename">resume.pdf</span>
+                    <span id="upload-percentage">0%</span>
+                  </div>
+                  <div class="progress-bar-bg">
+                    <div id="upload-progress-bar" class="progress-bar-fill"></div>
+                  </div>
+                  <span id="upload-status-text" class="status-subtext">Uploading & parsing with AI model...</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PARSED DATA VIEWER -->
+            <div id="parsed-data-card" class="card glass info-card hidden">
+              <div class="card-header justify-between">
+                <h2>Extracted Profile</h2>
+                <button class="btn btn-secondary btn-sm" id="btn-start-assess-from-upload">Assess Candidate</button>
+              </div>
+              <div class="card-body scrollable">
+                <div class="candidate-header">
+                  <div class="avatar-placeholder" id="candidate-avatar-initials">JS</div>
+                  <div class="candidate-title-block">
+                    <h3 id="profile-name">John Doe</h3>
+                    <p id="profile-headline" class="dim-text">Senior Software Engineer</p>
+                  </div>
+                </div>
+
+                <div class="details-grid">
+                  <div class="detail-item">
+                    <span class="label">Email</span>
+                    <span id="profile-email" class="value">-</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="label">Phone</span>
+                    <span id="profile-phone" class="value">-</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="label">Location</span>
+                    <span id="profile-location" class="value">-</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="label">ID Ref</span>
+                    <span id="profile-id" class="value code">-</span>
+                  </div>
+                </div>
+
+                <div class="missing-fields-section">
+                  <h4>Missing Data Detected</h4>
+                  <div id="missing-fields-list" class="tag-container">
+                    <span class="tag tag-empty">No missing fields! Resume is complete.</span>
+                  </div>
+                </div>
+
+                <div class="resume-tabs">
+                  <div class="resume-tab-headers">
+                    <button class="r-tab active" data-rtab="skills">Skills</button>
+                    <button class="r-tab" data-rtab="experience">Experience</button>
+                    <button class="r-tab" data-rtab="projects">Projects</button>
+                    <button class="r-tab" data-rtab="education">Education</button>
+                  </div>
+
+                  <div class="resume-tab-content">
+                    <div id="rtab-skills" class="r-content-pane active">
+                      <div id="skills-rendered" class="tag-container"></div>
+                    </div>
+                    <div id="rtab-experience" class="r-content-pane">
+                      <div id="experience-rendered" class="timeline"></div>
+                    </div>
+                    <div id="rtab-projects" class="r-content-pane">
+                      <div id="projects-rendered" class="timeline"></div>
+                    </div>
+                    <div id="rtab-education" class="r-content-pane">
+                      <div id="education-rendered" class="timeline"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CANDIDATES VIEW -->
+        <section id="view-candidates" class="tab-view">
+          <div class="card glass">
+            <div class="card-header justify-between">
+              <h2>Candidate Database</h2>
+              <button class="btn btn-primary" id="btn-refresh-candidates">Refresh List</button>
+            </div>
+            <div class="card-body">
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Headline</th>
+                      <th>Email</th>
+                      <th>Location</th>
+                      <th>Created At</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="candidates-table-body">
+                    <tr>
+                      <td colspan="6" class="text-center dim-text">No candidates processed yet. Upload a resume to get started.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- INTERVIEW STUDIO VIEW -->
+        <section id="view-interview" class="tab-view">
+          <div class="interview-grid">
+            <!-- Setup Pane -->
+            <div id="interview-setup-pane" class="card glass">
+              <div class="card-header">
+                <h2>Configure Interview</h2>
+              </div>
+              <div class="card-body">
+                <form id="interview-setup-form">
+                  <div class="form-group">
+                    <label for="assess-candidate-select">Select Candidate</label>
+                    <select id="assess-candidate-select" required>
+                      <option value="" disabled selected>Choose a candidate...</option>
+                    </select>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="assess-job-title">Job Title</label>
+                    <input type="text" id="assess-job-title" placeholder="e.g. Senior Backend Engineer" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="assess-job-description">Job Description / Requirements</label>
+                    <textarea id="assess-job-description" rows="5" placeholder="Paste the job description or requirements here..." required></textarea>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Assessments Question Plan</label>
+                    <div class="checkbox-grid">
+                      <label class="checkbox-label">
+                        <input type="checkbox" name="qtypes" value="resume" checked> Resume Grounded
+                      </label>
+                      <label class="checkbox-label">
+                        <input type="checkbox" name="qtypes" value="skill_validation" checked> Skill Validation
+                      </label>
+                      <label class="checkbox-label">
+                        <input type="checkbox" name="qtypes" value="project_validation" checked> Project Validation
+                      </label>
+                      <label class="checkbox-label">
+                        <input type="checkbox" name="qtypes" value="gap_filling" checked> Resume Gap Filling
+                      </label>
+                      <label class="checkbox-label">
+                        <input type="checkbox" name="qtypes" value="technical" checked> Core Technical
+                      </label>
+                      <label class="checkbox-label">
+                        <input type="checkbox" name="qtypes" value="programming" checked> Live Coding/Programming
+                      </label>
+                      <label class="checkbox-label">
+                        <input type="checkbox" name="qtypes" value="follow_up" checked> Contextual Follow Ups
+                      </label>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary btn-block" id="btn-start-interview">
+                    Launch AI Assessment Studio
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Active Interview Screen -->
+            <div id="interview-active-pane" class="card glass hidden">
+              <div class="interview-header">
+                <div>
+                  <h3 id="active-candidate-name">Assessment: John Doe</h3>
+                  <p id="active-job-title" class="dim-text">Senior Software Engineer</p>
+                </div>
+                <div class="assessment-status-badge active" id="active-assessment-status">
+                  Active
+                </div>
+              </div>
+
+              <!-- Chat interface -->
+              <div class="chat-container">
+                <div class="chat-messages" id="chat-messages-container">
+                  <!-- Messages will be dynamically rendered here -->
+                </div>
+
+                <div class="chat-input-wrapper">
+                  <textarea id="chat-answer-input" rows="3" placeholder="Type your answer to the AI's question here..."></textarea>
+                  <div class="chat-actions">
+                    <span id="char-counter" class="dim-text text-sm">0 / 20000 characters</span>
+                    <button class="btn btn-primary" id="btn-submit-answer" disabled>Submit Answer</button>
+                  </div>
+                </div>
+
+                <div class="chat-next-action-container hidden" id="next-question-wrapper">
+                  <p class="dim-text text-center text-sm mb-2">Answer evaluated! Ready for the next phase?</p>
+                  <button class="btn btn-secondary btn-block" id="btn-next-question">
+                    Request Next Question
+                  </button>
+                </div>
+                
+                <div class="chat-next-action-container hidden" id="finish-assessment-wrapper">
+                  <p class="accent-text text-center text-sm mb-2">Interview plan complete!</p>
+                  <button class="btn btn-primary btn-block" id="btn-finish-assessment">
+                    View Assessment & Final Scoring Report
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Evaluation Feedback Pane -->
+            <div id="evaluation-feedback-pane" class="card glass hidden">
+              <div class="card-header">
+                <h2>Real-Time Evaluations</h2>
+              </div>
+              <div class="card-body">
+                <div class="evaluation-metrics-summary">
+                  <p class="dim-text text-sm mb-4">Each response is processed by ResumeIQ's evaluator engine across 5 key indices:</p>
+                  
+                  <div class="metric-progress-item">
+                    <div class="metric-label-row">
+                      <span class="metric-name">Accuracy</span>
+                      <span id="m-accuracy-score" class="metric-value">--</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                      <div id="m-accuracy-bar" class="progress-bar-fill purple" style="width: 0%"></div>
+                    </div>
+                    <span id="m-accuracy-feedback" class="metric-feedback dim-text">Awaiting evaluation...</span>
+                  </div>
+
+                  <div class="metric-progress-item">
+                    <div class="metric-label-row">
+                      <span class="metric-name">Relevance</span>
+                      <span id="m-relevance-score" class="metric-value">--</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                      <div id="m-relevance-bar" class="progress-bar-fill blue" style="width: 0%"></div>
+                    </div>
+                    <span id="m-relevance-feedback" class="metric-feedback dim-text">Awaiting evaluation...</span>
+                  </div>
+
+                  <div class="metric-progress-item">
+                    <div class="metric-label-row">
+                      <span class="metric-name">Technical depth</span>
+                      <span id="m-technical-score" class="metric-value">--</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                      <div id="m-technical-bar" class="progress-bar-fill emerald" style="width: 0%"></div>
+                    </div>
+                    <span id="m-technical-feedback" class="metric-feedback dim-text">Awaiting evaluation...</span>
+                  </div>
+
+                  <div class="metric-progress-item">
+                    <div class="metric-label-row">
+                      <span class="metric-name">Reasoning</span>
+                      <span id="m-reasoning-score" class="metric-value">--</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                      <div id="m-reasoning-bar" class="progress-bar-fill amber" style="width: 0%"></div>
+                    </div>
+                    <span id="m-reasoning-feedback" class="metric-feedback dim-text">Awaiting evaluation...</span>
+                  </div>
+
+                  <div class="metric-progress-item">
+                    <div class="metric-label-row">
+                      <span class="metric-name">Completeness</span>
+                      <span id="m-completeness-score" class="metric-value">--</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                      <div id="m-completeness-bar" class="progress-bar-fill crimson" style="width: 0%"></div>
+                    </div>
+                    <span id="m-completeness-feedback" class="metric-feedback dim-text">Awaiting evaluation...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Full Results Summary Screen (Overlay or Tab Page) -->
+            <div id="assessment-result-pane" class="card glass hidden col-span-2">
+              <div class="card-header justify-between">
+                <h2>Assessment Report & Cognitive Scorecard</h2>
+                <button class="btn btn-secondary btn-sm" id="btn-close-results">Back to Interview Studio</button>
+              </div>
+              <div class="card-body">
+                <div class="result-score-grid">
+                  <!-- Large Score Radial -->
+                  <div class="radial-score-card">
+                    <div class="radial-container">
+                      <svg class="radial-progress-svg" viewBox="0 0 100 100">
+                        <circle class="bg-circle" cx="50" cy="50" r="45"></circle>
+                        <circle id="radial-progress-fill" class="fill-circle" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="283"></circle>
+                      </svg>
+                      <div class="radial-label">
+                        <span id="r-final-score" class="score-number">--</span>
+                        <span class="score-denominator">/ 10</span>
+                      </div>
+                    </div>
+                    <h3 class="mt-4">Overall Fit Rating</h3>
+                    <p id="r-assessment-status" class="dim-text text-sm mt-1">COMPLETED</p>
+                  </div>
+
+                  <div class="score-summary-details">
+                    <h3>Cognitive Fit Summary</h3>
+                    <p id="r-summary" class="summary-paragraph">Summary loading...</p>
+                    
+                    <div class="result-breakdown-bars">
+                      <h4>Score Indexes (Weighted)</h4>
+                      <div class="bar-grid">
+                        <div class="bar-item">
+                          <span>Accuracy (20%)</span>
+                          <div class="mini-bar-bg"><div id="rb-accuracy" class="mini-bar-fill purple"></div></div>
+                          <span id="rb-accuracy-val">--</span>
+                        </div>
+                        <div class="bar-item">
+                          <span>Relevance (25%)</span>
+                          <div class="mini-bar-bg"><div id="rb-relevance" class="mini-bar-fill blue"></div></div>
+                          <span id="rb-relevance-val">--</span>
+                        </div>
+                        <div class="bar-item">
+                          <span>Technical Depth (25%)</span>
+                          <div class="mini-bar-bg"><div id="rb-technical" class="mini-bar-fill emerald"></div></div>
+                          <span id="rb-technical-val">--</span>
+                        </div>
+                        <div class="bar-item">
+                          <span>Reasoning (15%)</span>
+                          <div class="mini-bar-bg"><div id="rb-reasoning" class="mini-bar-fill amber"></div></div>
+                          <span id="rb-reasoning-val">--</span>
+                        </div>
+                        <div class="bar-item">
+                          <span>Completeness (15%)</span>
+                          <div class="mini-bar-bg"><div id="rb-completeness" class="mini-bar-fill crimson"></div></div>
+                          <span id="rb-completeness-val">--</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="report-section mt-8">
+                  <h3>Full Interview Log & Evaluator Breakdown</h3>
+                  <div id="evaluations-accordion" class="evaluations-accordion mt-4">
+                    <!-- Iterative answer items will go here -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEMANTIC RANKER VIEW -->
+        <section id="view-ranking" class="tab-view">
+          <div class="ranking-grid">
+            <div class="card glass">
+              <div class="card-header">
+                <h2>Define Ideal Profile</h2>
+              </div>
+              <div class="card-body">
+                <form id="ranking-query-form">
+                  <div class="form-group">
+                    <label for="rank-job-title">Job Title</label>
+                    <input type="text" id="rank-job-title" placeholder="e.g. Lead Devops Architect" required>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="rank-job-description">Requirements & Skills Description</label>
+                    <textarea id="rank-job-description" rows="8" placeholder="List key technologies, expectations, or paste the job description..." required></textarea>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary btn-block" id="btn-run-ranking">
+                    Perform Semantic Query & Fit Score Matching
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Rankings Leaderboard -->
+            <div class="card glass ranking-results-card">
+              <div class="card-header">
+                <h2>Matching Candidates Leaderboard</h2>
+              </div>
+              <div class="card-body scrollable">
+                <div id="ranking-results-list" class="ranking-list">
+                  <div class="no-results dim-text text-center">
+                    Enter the job requirements and click rank to perform local vector-embeddings search and semantic ranking against Qdrant.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
